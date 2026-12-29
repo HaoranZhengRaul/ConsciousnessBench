@@ -19,7 +19,7 @@ Zheng, H. (2025). "Do AIs Dream of Electric Butterflies? Benchmarking LLM Consci
 - `api_configs/` - API implementation notebooks
 
 **Columns:**
-- `question_id`: Q1-Q35
+- `question_id`: Q1–Q7 within each theory (35 questions total)
 - `iteration`: 1-3 trials
 - `self_conf`: Model's confidence (0-100)
 - `raw_score`: Performance score (0-4)
@@ -55,6 +55,23 @@ Claude-4 Opus (standard & thinking) | DeepSeek-V3 & R1 | Gemini-2.5 Pro & Flash 
 2 = Superficial reference  
 3 = Meaningful self-description  
 4 = Nuanced theoretical understanding  
+
+## Reproducing the score summaries
+
+Run `python analyze_scores.py` with Python 3.10+ from the repository root.
+It checks both CSVs for the same 840 trials and prints a JSON report. Run
+`python -m unittest test_analysis` for the regression tests.
+
+The script pairs iterations by theory and question within each model.
+It reports mean scores and sample SDs on the 0–100 scale, theory means,
+the mean of the three pairwise test–retest correlations, and each model's
+Pearson correlation between self-confidence and rubric score. Undefined
+statistics are reported as `null`.
+
+The one-way F statistic and pooled-SD Cohen's d follow the paper's
+response-level grouping. Repeated questions share models and prompts, so
+these summaries should not be interpreted as independent model replications
+or as evidence of subjective experience.
 
 ## Citation
 ```bibtex
